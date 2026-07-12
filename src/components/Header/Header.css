@@ -1,0 +1,104 @@
+.header {
+  position: sticky;
+  top: 0px;
+  left: 0;
+
+  height: 10dvh;
+  height: clamp(7vh, 10vw, 10vh);
+  width: 100%;
+
+  background-color: white;
+  color: black;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  animation: animation-header linear both;
+  animation-timeline: scroll(root block);
+  animation-range: 0 50px;
+
+  z-index: 9;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.header__logo {
+  width: clamp(35px, 7vw, 60px);
+  filter: invert(0);
+
+  animation: animation-logo linear both;
+  animation-timeline: scroll(root block);
+  animation-range: 0 50px;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(15px, 3vw, 30px);
+  line-height: 1;
+  list-style: none;
+}
+
+.header__link {
+  height: 100%;
+  margin: 0px;
+  font-size: clamp(15px, 3vw, 20px);
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  line-height: 1;
+
+  cursor: pointer;
+  padding-bottom: 5px;
+  font-weight: 500;
+  position: relative;
+  transition: scale 0.3s ease;
+}
+
+.header__link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #000;
+  transition: width 0.3s ease-in-out;
+}
+
+.header__link:hover::after,
+.header__link.active::after {
+  width: 100%;
+}
+
+.header__link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: currentColor;
+  transition: width 0.3s ease-in-out;
+}
+
+@keyframes animation-header {
+  to {
+    width: 90%;
+    border-radius: 1000px;
+    top: 10px;
+    background-color: black;
+    color: white;
+  }
+}
+
+@keyframes animation-logo {
+  to {
+    filter: invert(1);
+  }
+}
